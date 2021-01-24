@@ -6,17 +6,19 @@ Backend:
 - PSQL & Sequelize
 - Express
 
-Frontend: 
-- React
-- Redux
-- CSS
+### Frontend: 
+
+[<img align="left" alt="JavaScript" width="26px" src="https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/javascript/javascript.png"/>]
+[<img align="left" alt="React" width="26px" src="https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/react/react.png"/>]
+
+
 
 ## **Table of Contents**
 ---
 
-### [API Documentation](https://github.com/andrewscohen/RocktheCradle_RTR_Clone/wiki/API-Documentation)
-### [Database Schema](https://github.com/andrewscohen/RocktheCradle_RTR_Clone/wiki/Database-Schema)
-### [Front End Routes](https://github.com/andrewscohen/RocktheCradle_RTR_Clone/wiki/Front-End-Routes)
-### [User Stories](https://github.com/andrewscohen/2020.11.badReads/wiki/User-Stories)
-### [Minimum Viable Product Feature List](https://github.com/andrewscohen/RocktheCradle_RTR_Clone/wiki/Minimum-Viable-Product-Feature-List)
-### [User Stories](https://github.com/andrewscohen/RocktheCradle_RTR_Clone/wiki/User-Stories)
+* [API Documentation](https://github.com/andrewscohen/RocktheCradle_RTR_Clone/wiki/API-Documentation)
+* [Database Schema](https://github.com/andrewscohen/RocktheCradle_RTR_Clone/wiki/Database-Schema)
+* [Front End Routes](https://github.com/andrewscohen/RocktheCradle_RTR_Clone/wiki/Front-End-Routes)
+* [User Stories](https://github.com/andrewscohen/2020.11.badReads/wiki/User-Stories)
+* [Minimum Viable Product Feature List](https://github.com/andrewscohen/RocktheCradle_RTR_Clone/wiki/Minimum-Viable-Product-Feature-List)
+* [User Stories](https://github.com/andrewscohen/RocktheCradle_RTR_Clone/wiki/User-Stories)
