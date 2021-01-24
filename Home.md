@@ -1,4 +1,15 @@
 ## Welcome!
+Rock the Cradle is a clone of [Rent the Runway](https://www.renttherunway.com/) where users are able to rent high end fashion items without the need to invest in purchasing them outright. Rock the Cradle takes this concept and refocuses the target audience to be families with babies and young children. In addition to clothing, Rock the Cradle will also rent offer rentals of high dollar items associated with young children (cribs, rockers, strollers, etc).
+
+This is a full stack application utilizing the following technologies: 
+Backend: 
+- PSQL & Sequelize
+- Express
+
+Frontend: 
+- React
+- Redux
+- CSS
 
 ## **Table of Contents**
 ---
