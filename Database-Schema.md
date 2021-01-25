@@ -119,6 +119,7 @@
 | `updatedAt`       | datetime  | not null                       |
 
 - `productId` references `Products` table
+- `sizeId` references `Sizes` table
 
 ## `Orders`
 
