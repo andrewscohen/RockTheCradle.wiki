@@ -1,4 +1,5 @@
-![RocktheCradle db v2](https://user-images.githubusercontent.com/67562159/105768240-19bcc980-5f2a-11eb-9955-8a38abc13921.png)
+![RTC Size Table](https://user-images.githubusercontent.com/67562159/105773249-999a6200-5f31-11eb-98f6-64eebf45566e.png)
+
 
 
 ## `Users`
@@ -49,13 +50,13 @@
 | `description`         | textarea   | not null |
 | `retailPrice`         | numeric   | not null |
 | `productImg`         | string   | not null |
-| `inventoryNum`         | integer   | not null |
 | `categoryId`         | integer   | not null, FK |
 | `createdAt`       | datetime  | not null                       |
 | `updatedAt`       | datetime  | not null                       |
 
 - `categoryId` references `Categories` table
-- Sequelize `belongsToMany` `Tags` association through `Product Tags` table
+- Sequelize `belongsToMany` `Tags` association through `ProductTags` table
+- Sequelize `belongsToMany` `Sizes` through `ProductSizes` table
 - Sequelize `belongsTo` `Categories` association
 - Sequelize `hasMany` `Reviews` association
 - Sequelize `hasMany` `OrderItems` association
@@ -80,7 +81,7 @@
 | `createdAt`       | datetime  | not null                       |
 | `updatedAt`       | datetime  | not null                       |
 
-- Sequelize `belongsToMany` `Products` association through `Product Tags` table
+- Sequelize `belongsToMany` `Products` association through `ProductTags` table
 
 ## `ProductTags`
 
@@ -93,6 +94,30 @@
 | `updatedAt`       | datetime  | not null                       |
 
 - `tagId` references `Tags` table
+- `productId` references `Products` table
+
+## `Sizes`
+
+| column name       | data type | details                        |
+|:------------------|:---------:|:-------------------------------|
+| `id`              | integer   | not null, PK          |
+| `size`          | string   | not null |
+| `createdAt`       | datetime  | not null                       |
+| `updatedAt`       | datetime  | not null                       |
+
+- Sequelize `belongsToMany` `Products` association through `ProductSizes` table
+
+## `ProductSizes`
+
+| column name       | data type | details                        |
+|:------------------|:---------:|:-------------------------------|
+| `id`              | integer   | not null, PK          |
+| `inventoryNum`          | integer   | not null  |
+| `productId`         | integer   | not null  |
+| `sizeId`         | integer   | not null  |
+| `createdAt`       | datetime  | not null                       |
+| `updatedAt`       | datetime  | not null                       |
+
 - `productId` references `Products` table
 
 ## `Orders`
