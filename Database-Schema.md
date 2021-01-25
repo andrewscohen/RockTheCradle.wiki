@@ -1,58 +1,111 @@
-![RocktheCradle db v1](https://user-images.githubusercontent.com/67562159/105673968-cbb9ae80-5eb4-11eb-8b36-6d685ab2751f.png)
-
+![RocktheCradle db v1 (1)](https://user-images.githubusercontent.com/67562159/105680101-4981b800-5ebd-11eb-9f84-5115e305e986.png)
 
 
 ## `Users`
 
 | column name       | data type | details                   |
 |:------------------|:---------:|:--------------------------|
-| `id`              | integer   | not null, primary key     |
-| `username`        | string    | not null, indexed, unique |
-| `email`           | string    | not null, indexed, unique |
-| `hashedPassword`  | string    | not null                  |
-| `createdAt`       | datetime  | not null                  |
-| `updatedAt`       | datetime  | not null                  |
+| `id`              | integer   | not null, PK     |
+| `username`        | string    | not null, unique |
+| `email`           | string    | not null, unique |
+| `hashedPassword`  | string.binary    | not null                  |
+| `firstName`  | string    | not null                  |
+| `lastName`  | string    | not null                  |
+| `streetAddress`  | string    | not null                  |
+| `city`  | string    | not null                  |
+| `stateProvince`  | string    | not null                  |
+| `country`  | string    | not null                  |
+| `postalCode`  | integer    | not null                  |
+| `createdAt`       | datetime  |                   |
+| `updatedAt`       | datetime  |                   |
 
-- unique index on `username`
-- unique index on `email`
-- Sequelize `hasMany` `Chirps` association
-- Sequelize `hasMany` `Likes` association
-- Sequelize `belongsToMany` `Chirps` through `Likes` as `LikedChirps` association
-  
-## `Chirps`
+
+## `Reviews`
 
 | column name          | data type | details                        |
 |:---------------------|:---------:|:-------------------------------|
-| `id`                 | integer   | not null, primary key          |
-| `body`               | string    | not null                       |
-| `authorId`           | integer   | not null, indexed, foreign key |
-| `createdAt`          | datetime  | not null                       |
-| `updatedAt`          | datetime  | not null                       |
+| `id`                 | integer   | not null, PK          |
+| `rating`               | integer    | not null                       |
+| `content`           | textarea   |                                       |
+| `userId`           | integer   |   not null, FK
+| `productId`           | integer   | not null, FK
+| `createdAt`          | datetime  |                        |
+| `updatedAt`          | datetime  |                       |
 
-- `authorId` references `Users` table
-- index on `authorId`
-- Sequelize `belongsTo` `Users` association
-- Sequelize `hasMany` `Likes` association
-- Sequelize `belongsToMany` `Users` through `Likes` as `LikedUsers` association
-  
-## `Likes`
+
+## `Products`
 
 | column name       | data type | details                        |
 |:------------------|:---------:|:-------------------------------|
-| `id`              | integer   | not null, primary key          |
-| `userId`          | integer   | not null, indexed, foreign key |
-| `chirpId`         | integer   | not null, indexed, foreign key |
+| `id`              | integer   | not null, PK          |
+| `name`          | string   | not null |
+| `description`         | textarea   | not null |
+| `retailPrice`         | numeric   | not null |
+| `productImg`         | string   | not null |
+| `inventoryNum`         | integer   | not null |
+| `categoryId`         | integer   | not null, FK |
+| `priceRangeId`         | integer   | not null, FK |
 | `createdAt`       | datetime  | not null                       |
 | `updatedAt`       | datetime  | not null                       |
 
-- `userId` references `Users` table
-- `chirpId` references `Chirps` table
-- unique index on `[chirpId, userId]`
-- Sequelize `belongsTo` `Users` association
-- Sequelize `belongsTo` `Chirps` association
+## `Price Ranges`
 
-> unique index on `[chirpId, userId]` will only not allow a chirp to be liked by
-the same user more than once.
+| column name       | data type | details                        |
+|:------------------|:---------:|:-------------------------------|
+| `id`              | integer   | not null, PK          |
+| `priceRange`          | string   | not null  |
+| `createdAt`       | datetime  | not null                       |
+| `updatedAt`       | datetime  | not null                       |
 
-> We don't need a separate index for `chirpId` or `userId` because the index
-on `[chirpId, userId]` adds it for us.
+## `Categories`
+
+| column name       | data type | details                        |
+|:------------------|:---------:|:-------------------------------|
+| `id`              | integer   | not null, PK          |
+| `name`          | string   | not null |
+| `createdAt`       | datetime  | not null                       |
+| `updatedAt`       | datetime  | not null                       |
+
+## `Tags`
+
+| column name       | data type | details                        |
+|:------------------|:---------:|:-------------------------------|
+| `id`              | integer   | not null, PK          |
+| `name`          | string   | not null |
+| `createdAt`       | datetime  | not null                       |
+| `updatedAt`       | datetime  | not null                       |
+
+## `ProductTags`
+
+| column name       | data type | details                        |
+|:------------------|:---------:|:-------------------------------|
+| `id`              | integer   | not null, PK          |
+| `tagId`          | integer   | not null  |
+| `productId`         | integer   | not null  |
+| `createdAt`       | datetime  | not null                       |
+| `updatedAt`       | datetime  | not null                       |
+
+## `Orders`
+
+| column name       | data type | details                        |
+|:------------------|:---------:|:-------------------------------|
+| `id`              | integer   | not null, PK          |
+| `startDate`         | dateOnly   | not null  |
+| `endDate`         | dateOnly   | not null  |
+| `orderTotal`         | dateOnly   | not null  |
+| `userId`         | integer   | not null, FK  |
+| `createdAt`       | datetime  | not null                       |
+| `updatedAt`       | datetime  | not null                       |
+
+## `OrderItems`
+
+| column name       | data type | details                        |
+|:------------------|:---------:|:-------------------------------|
+| `id`              | integer   | not null, PK          |
+| `productQty`          | integer   | not null  |
+| `productPrice`         | numeric   | not null  |
+| `subtotal`         | numeric   | not null  |
+| `productId`         | integer   | not null, FK  |
+| `orderId`         | integer   | not null, FK  |
+| `createdAt`       | datetime  | not null                       |
+| `updatedAt`       | datetime  | not null                       |
