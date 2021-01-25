@@ -1,4 +1,5 @@
-Schema for PostgresQL using Sequelize ORM
+![RocktheCradle db v1](https://user-images.githubusercontent.com/67562159/105673568-374f4c00-5eb4-11eb-93bd-757026eeeb8e.png)
+
 
 ## `Users`
 
