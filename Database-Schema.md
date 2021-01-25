@@ -1,4 +1,4 @@
-![RocktheCradle db v1 (1)](https://user-images.githubusercontent.com/67562159/105680101-4981b800-5ebd-11eb-9f84-5115e305e986.png)
+![RocktheCradle db v2](https://user-images.githubusercontent.com/67562159/105768240-19bcc980-5f2a-11eb-9955-8a38abc13921.png)
 
 
 ## `Users`
@@ -38,7 +38,7 @@
 - `userId` references `Users` table
 - `productId` reference `Products` table
 -   Sequelize `belongsTo` `Users` association
--   Sequelize `belongsToMany` `Products` association
+-   Sequelize `belongsTo` `Products` association
 
 ## `Products`
 
@@ -51,24 +51,14 @@
 | `productImg`         | string   | not null |
 | `inventoryNum`         | integer   | not null |
 | `categoryId`         | integer   | not null, FK |
-| `priceRangeId`         | integer   | not null, FK |
 | `createdAt`       | datetime  | not null                       |
 | `updatedAt`       | datetime  | not null                       |
 
 - `categoryId` references `Categories` table
-- `priceRangeId` references `PriceRanges` table
-- Sequelize `belongsToMany` tags 
-
-
-
-## `Price Ranges`
-
-| column name       | data type | details                        |
-|:------------------|:---------:|:-------------------------------|
-| `id`              | integer   | not null, PK          |
-| `priceRange`          | string   | not null  |
-| `createdAt`       | datetime  | not null                       |
-| `updatedAt`       | datetime  | not null                       |
+- Sequelize `belongsToMany` `Tags` association through `Product Tags` table
+- Sequelize `belongsTo` `Categories` association
+- Sequelize `hasMany` `Reviews` association
+- Sequelize `hasMany` `OrderItems` association
 
 ## `Categories`
 
@@ -79,6 +69,8 @@
 | `createdAt`       | datetime  | not null                       |
 | `updatedAt`       | datetime  | not null                       |
 
+- Sequelize `belongsToMany` `Products` association
+
 ## `Tags`
 
 | column name       | data type | details                        |
@@ -87,6 +79,8 @@
 | `name`          | string   | not null |
 | `createdAt`       | datetime  | not null                       |
 | `updatedAt`       | datetime  | not null                       |
+
+- Sequelize `belongsToMany` `Products` association through `Product Tags` table
 
 ## `ProductTags`
 
@@ -97,6 +91,9 @@
 | `productId`         | integer   | not null  |
 | `createdAt`       | datetime  | not null                       |
 | `updatedAt`       | datetime  | not null                       |
+
+- `tagId` references `Tags` table
+- `productId` references `Products` table
 
 ## `Orders`
 
@@ -110,6 +107,10 @@
 | `createdAt`       | datetime  | not null                       |
 | `updatedAt`       | datetime  | not null                       |
 
+- `userId` references `Users` table
+- Sequelize `belongsTo` `Users` association
+- Sequelize `hasMany` `OrderItems` association
+
 ## `OrderItems`
 
 | column name       | data type | details                        |
@@ -117,8 +118,12 @@
 | `id`              | integer   | not null, PK          |
 | `productQty`          | integer   | not null  |
 | `productPrice`         | numeric   | not null  |
-| `subtotal`         | numeric   | not null  |
 | `productId`         | integer   | not null, FK  |
 | `orderId`         | integer   | not null, FK  |
 | `createdAt`       | datetime  | not null                       |
 | `updatedAt`       | datetime  | not null                       |
+
+- `productId` references `Products` table
+- `orderId` references `Orders` table
+- Sequelize `belongsTo` `Products` association
+- Sequelize `belongsToMany` `Orders` association
