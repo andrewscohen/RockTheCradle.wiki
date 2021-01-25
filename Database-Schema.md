@@ -69,7 +69,7 @@
 | `createdAt`       | datetime  | not null                       |
 | `updatedAt`       | datetime  | not null                       |
 
-- Sequelize `belongsToMany` `Products` association
+- Sequelize `hasMany` `Products` association
 
 ## `Tags`
 
@@ -109,7 +109,7 @@
 
 - `userId` references `Users` table
 - Sequelize `belongsTo` `Users` association
-- Sequelize `hasMany` `OrderItems` association
+- Sequelize `belongsTo` `OrderItems` association
 
 ## `OrderItems`
 
