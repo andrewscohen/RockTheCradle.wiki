@@ -19,6 +19,9 @@
 | `createdAt`       | datetime  |                   |
 | `updatedAt`       | datetime  |                   |
 
+-   Sequelize `hasMany` `Reviews` association
+-   Sequelize `hasMany` `Orders` association
+
 
 ## `Reviews`
 
@@ -32,6 +35,10 @@
 | `createdAt`          | datetime  |                        |
 | `updatedAt`          | datetime  |                       |
 
+- `userId` references `Users` table
+- `productId` reference `Products` table
+-   Sequelize `belongsTo` `Users` association
+-   Sequelize `belongsToMany` `Products` association
 
 ## `Products`
 
@@ -47,6 +54,12 @@
 | `priceRangeId`         | integer   | not null, FK |
 | `createdAt`       | datetime  | not null                       |
 | `updatedAt`       | datetime  | not null                       |
+
+- `categoryId` references `Categories` table
+- `priceRangeId` references `PriceRanges` table
+- Sequelize `belongsToMany` tags 
+
+
 
 ## `Price Ranges`
 
